@@ -1,0 +1,609 @@
+:root {
+  --font-head:"Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+
+  --font-body: 'Georgia', 'Times New Roman', serif; font-size: 12px;
+
+  --color-bg: #ffffff;
+  --color-dark: #18191d;
+  --color-gray: #777777;
+  --color-accent: #d4bcca;
+  --header-height: 70px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--color-dark);
+  line-height: 1.6;
+}
+
+
+body,
+p,
+span,
+li,
+a {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.font-head {
+  font-family: var(--font-head);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+section {
+  padding: 150px 20px;
+}
+
+/* 메뉴 */
+.site-header {
+  width: 100%;
+  padding: 16px 30px;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.logo img {
+  height: 36px;
+}
+
+.menu {
+  display: flex;
+  gap: 30px;
+  font-size: 0.95rem;
+}
+
+.menu a:hover {
+  color: var(--color-accent);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: var(--color-dark);
+}
+
+/* 십자가 */
+.hero-collage {
+  padding-top: 70px;
+  padding-bottom: 100px;
+  text-align: center;
+}
+
+.hero-img {
+  display: inline-block;
+  max-width: 720px;
+  width: 100%;
+  height: auto;
+}
+
+
+/* aboutme */
+.about {
+  position: relative;
+}
+
+.about::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 900px);
+  height: 1px;
+  background-color: #ddd;
+}
+
+.about-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about-text {
+  max-width: 380px;
+}
+
+.about-text h2 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: var(--color-gray);
+  margin-bottom: 12px;
+}
+
+/* 프로필사진 */
+.about-photo-wrap {
+  position: relative;
+  width: 260px;
+  height: 320px;
+  flex-shrink: 0;
+}
+
+/* 검정배경카드 */
+.about-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-dark);
+  transform: rotate(-6deg);
+  z-index: 1;
+}
+
+/* 얼굴배경사진 */
+.about-photo-wrap::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -3px;
+  width: 102%;
+  height: 101%;
+  background-color: #ffffff;
+  box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+/* 얼굴사진 */
+.about-photo {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+}
+
+/* 다이어리부분 */
+.projects-section {
+  position: relative;
+  color: #fff;
+  text-align: left;
+  padding-left: 0;
+  padding-right: 0;
+  --dark-band-height: 113vh;
+}
+
+
+.projects-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--dark-band-height);
+  background-color: var(--color-dark);
+  z-index: 0;
+}
+
+.projects-head,
+.binder-scroll {
+  position: relative;
+  z-index: 1;
+}
+
+.projects-head {
+  max-width: 1100px;
+  margin: 0 auto 50px;
+  padding: 0 20px;
+}
+
+.projects-head h2 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+
+.projects-head p {
+  color: #ffffff;
+}
+
+.binder-scroll {
+  width: 100%;
+  overflow-x: auto;
+  cursor: grab;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* 구형 Edge */
+}
+
+.binder-scroll::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+.binder-scroll.dragging {
+  cursor: grabbing;
+}
+
+.binder-track {
+  display: flex;
+  gap: 16px;
+  padding: 10px 6vw;
+  width: max-content;
+  align-items: center;
+}
+
+/* 다이어리 */
+.diary-card {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  width: 38vw;
+  max-width: 400px;
+  aspect-ratio: 3780 / 5442;
+  height: auto;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s;
+  user-select: none;
+}
+
+.diary-card:hover {
+  transform: translateY(-6px);
+}
+
+/* 다이어리 사진 */
+.diary-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-image: url('/img/diary.png');
+  background-size: cover;
+  z-index: 1;
+}
+
+/* 제목+설명 */
+.diary-text {
+  position: absolute;
+  top: 10%;
+  left: 14%;
+  width: 60%;
+  height: 50%;
+  z-index: 2;
+  overflow: hidden;
+  text-align: left;
+}
+
+.diary-title {
+  margin-left: 30px;
+  font-size: 3rem;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.diary-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #333;
+  margin-left: 30px;
+  margin-top: 40px;
+}
+
+/* 프로젝트 표지 */
+.diary-thumb {
+  position: absolute;
+  top: 50%;
+  left: 22%;
+  width: 60%;
+  height: 30%;
+  z-index: 2;
+  background-image: url('/img/letter.png');
+  background-size: cover;
+}
+
+.diary-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 폴라로이드 */
+.what-i-do {
+  text-align: center;
+}
+
+.what-i-do h2,
+.what-i-do>p {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px;
+  text-align: left;
+}
+
+.what-i-do h2 {
+  color: var(--color-dark);
+  margin-bottom: 10px;
+}
+
+.what-i-do>p {
+  color: var(--color-accent);
+  margin-bottom: 60px;
+}
+
+.polaroid-cluster {
+  position: relative;
+  max-width: 600px;
+  height: 480px;
+  margin: 0 auto;
+}
+
+.polaroid {
+  position: absolute;
+  width: 150px;
+  padding: 10px 10px 36px;
+  background-color: #fff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transform: rotate(var(--r));
+  transition: transform 0.3s;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background-color: #ddd;
+}
+
+/* 들썩 */
+.polaroid:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+/* contact */
+.contact {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact h2 {
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  color: var(--color-accent);
+  margin-bottom: 24px;
+}
+
+.contact-email {
+  display: inline-block;
+  font-size: 1.2rem;
+  text-decoration: underline;
+  margin-bottom: 50px;
+}
+
+.social h3 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.social ul {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.social a:hover {
+  color: var(--color-accent);
+}
+
+/* footer */
+.site-footer {
+  background-color: var(--color-dark);
+  color: #fff;
+  text-align: center;
+  padding: 24px;
+  font-size: 0.85rem;
+}
+
+/* 폴라로이드 팝업 */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  background-color: #fff;
+  border-radius: 4px;
+}
+
+.polaroid-modal-box {
+  width: 320px;
+  padding: 20px 20px 24px;
+}
+
+.polaroid-modal-box img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  background-color: #ddd;
+  margin-bottom: 16px;
+}
+
+.polaroid-modal-box p {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--color-gray);
+}
+
+/* 
+모바일 ver */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #fff;
+    padding: 20px 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .about-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .diary-card {
+    width: 62vw;
+    max-width: 320px;
+  }
+
+  .binder-track {
+    padding: 10px 4vw;
+  }
+}
+
+@media (max-width: 375px) {
+  section {
+    padding: 90px 16px;
+  }
+
+  .hero-img {
+    max-width: 320px;
+  }
+
+  .about-photo-wrap {
+    width: 200px;
+    height: 250px;
+  }
+
+  .polaroid-cluster {
+    position: static;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .polaroid {
+    position: static;
+    transform: none !important;
+    width: 120px;
+  }
+
+  .polaroid:hover {
+    transform: translateY(-6px) !important;
+  }
+  .diary-text {
+  position: absolute;
+  top: 10%;
+  left: 14%;
+  width: 68%;
+  height: 34%;
+  z-index: 2;
+  overflow: hidden;
+  text-align: left;
+}
+
+.diary-title {
+  margin-left: 20px;
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.diary-desc {
+  font-size: 0.5rem;
+  line-height: 1.5;
+  color: #333;
+  margin-left: 20px;
+}
+
+/* 프로젝트 표지 */
+.diary-thumb {
+  position: absolute;
+  top: 50%;
+  left: 22%;
+  width: 60%;
+  height: 30%;
+  z-index: 2;
+  background-image: url('/img/letter.png');
+  background-size: cover;
+}
+
+}
